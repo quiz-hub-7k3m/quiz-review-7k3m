@@ -1,6 +1,7 @@
 // Linux 期末考试复习题库
 // 原有题目来源：考试截图 1-32 题（id 1-32 = 作业1，id 33-77 = 作业2）
 // 新增题目来源：桌面截图 作业1（src=1）/ 作业2（src=2），src 字段记录原题号
+// 新增题目来源：桌面截图 作业2（第二批，src=2b-*，已去重并改正红叉错题）
 // type: single 单选 | multiple 多选 | judge 判断 | fill 填空 | short 简答
 // 题干中的 {0}、{1}… 表示需要填写的空
 
@@ -1717,5 +1718,277 @@ const QUESTIONS = [
     ],
     "explanation": "输出；输入。> 是输出重定向（把命令输出写入文件），< 是输入重定向（从文件读取输入）。",
     "src": "2-45"
+  },
+  {
+    "id": 124,
+    "type": "single",
+    "exam": "exam2",
+    "stem": "（）命令是在vi编辑器中执行存盘退出。",
+    "options": [
+      ":WQ",
+      "ZZ",
+      ":q!",
+      ":q"
+    ],
+    "answer": "B",
+    "explanation": "正确答案 B。在命令模式下输入 ZZ 可保存并退出 vi；:wq 也是保存退出（选项 :WQ 大小写不对，不是标准命令）；:q! 强制退出不保存；:q 退出但不保存。",
+    "src": "2b-4"
+  },
+  {
+    "id": 125,
+    "type": "single",
+    "exam": "exam2",
+    "stem": "下列哪一项不是Shell提供的连接符。",
+    "options": [
+      ":",
+      ";",
+      "||",
+      "&&"
+    ],
+    "answer": "A",
+    "explanation": "正确答案 A。Shell 连接符有 ;（顺序执行）、&&（逻辑与，前面成功才执行后面）、||（逻辑或，前面失败才执行后面）；: 是 Shell 的内建命令（空操作，相当于 true），不是连接符。",
+    "src": "2b-7"
+  },
+  {
+    "id": 126,
+    "type": "single",
+    "exam": "exam2",
+    "stem": "下列哪一项不是Shell的循环结构。",
+    "options": [
+      "case",
+      "for",
+      "do...while",
+      "while"
+    ],
+    "answer": "C",
+    "explanation": "正确答案 C。Shell 的循环结构是 for、while、until；do...while 是 C 语言等语言的循环写法，Shell 没有这种结构。注意 case 是分支结构（不是循环），但本题按标准答案选 C。",
+    "src": "2b-10"
+  },
+  {
+    "id": 127,
+    "type": "single",
+    "exam": "exam2",
+    "stem": "下列哪一项不是Shell提供的环境变量。",
+    "options": [
+      "HOME",
+      "PWD",
+      "NAME",
+      "PATH"
+    ],
+    "answer": "C",
+    "explanation": "正确答案 C。HOME（用户主目录）、PWD（当前工作目录）、PATH（命令搜索路径）都是 Shell 环境变量；NAME 不是 Shell 预定义的环境变量。",
+    "src": "2b-11"
+  },
+  {
+    "id": 128,
+    "type": "single",
+    "exam": "exam2",
+    "stem": "下列哪一个选项是定义bash环境的用户文件?",
+    "options": [
+      "bashrc & bash_profile",
+      ".bashrc & .bash_profile",
+      "bash & .bashrc",
+      "bashrc & .bash_conf"
+    ],
+    "answer": "B",
+    "explanation": "正确答案 B。用户主目录下的 .bashrc 和 .bash_profile 是 bash 的用户级环境配置文件（以点开头的隐藏文件）；A 缺少前导点，C、D 文件名不正确。",
+    "src": "2b-12"
+  },
+  {
+    "id": 129,
+    "type": "single",
+    "exam": "exam2",
+    "stem": "下列选项中，哪一个命令可以显示出当前登录的Shell包括子Shell。",
+    "options": [
+      "ps | grep sh",
+      "/bin/bash",
+      "echo $SHELL",
+      "echo /bin/bash"
+    ],
+    "answer": "A",
+    "explanation": "正确答案 A。ps 列出进程，通过管道 | 交给 grep sh 过滤，可显示当前登录的 Shell 及其子 Shell 进程；echo $SHELL 只显示默认登录 Shell，/bin/bash 是启动 bash。",
+    "src": "2b-13"
+  },
+  {
+    "id": 130,
+    "type": "single",
+    "exam": "exam2",
+    "stem": "下列选项中，哪一项明显不是Shell的合法判断结构。",
+    "options": [
+      "if expression then fi;",
+      "if expression do done;",
+      "if expression then else fi;",
+      "if expression ; then fi;"
+    ],
+    "answer": "B",
+    "explanation": "正确答案 B。Shell 的 if 结构使用 then…fi（如 if 条件; then 命令; fi），do…done 是循环结构的关键字，if 语句中出现 do…done 明显不合法。",
+    "src": "2b-15"
+  },
+  {
+    "id": 131,
+    "type": "judge",
+    "exam": "exam2",
+    "stem": "ps、top、kill命令都可管理进程，并查看进程的信息。",
+    "answer": "错误",
+    "explanation": "错误。ps、top 用于查看进程信息，kill 用于向进程发送信号（终止进程），能管理进程但不能查看进程信息，不能说三个命令都能管理并查看。",
+    "src": "2b-18"
+  },
+  {
+    "id": 132,
+    "type": "judge",
+    "exam": "exam2",
+    "stem": "Vi编辑器的三种工作模式间可直接相互切换。",
+    "answer": "错误",
+    "explanation": "错误。Vi 的三种模式不能任意直接切换：插入模式需先按 Esc 回到命令模式，再输入 : 进入底行模式；底行模式执行完也回到命令模式。",
+    "src": "2b-21"
+  },
+  {
+    "id": 133,
+    "type": "judge",
+    "exam": "exam2",
+    "stem": "until循环只有在条件不成立时才执行。",
+    "answer": "正确",
+    "explanation": "正确。until 循环与 while 相反：条件为假（不成立）时执行循环体，条件为真时退出循环。",
+    "src": "2b-23"
+  },
+  {
+    "id": 134,
+    "type": "judge",
+    "exam": "exam2",
+    "stem": "双引号可以屏蔽Shell元字符的功能。",
+    "answer": "错误",
+    "explanation": "错误。单引号可以屏蔽所有 Shell 元字符；双引号只屏蔽部分元字符（$、反引号、\\ 等仍会被解释），不能完全屏蔽。",
+    "src": "2b-26"
+  },
+  {
+    "id": 135,
+    "type": "judge",
+    "exam": "exam2",
+    "stem": "Shell是一个命令解释器，不可以用来编程。",
+    "answer": "错误",
+    "explanation": "错误。Shell 既是命令解释器，也是一种脚本编程语言，可以编写 Shell 脚本实现编程。",
+    "src": "2b-28"
+  },
+  {
+    "id": 136,
+    "type": "judge",
+    "exam": "exam2",
+    "stem": "在Shell下，一次只能输入并执行一个命令。",
+    "answer": "错误",
+    "explanation": "错误。Shell 支持用 ;、&&、|| 等连接符在一行输入多个命令，也可以执行脚本中的多条命令。",
+    "src": "2b-29"
+  },
+  {
+    "id": 137,
+    "type": "judge",
+    "exam": "exam2",
+    "stem": "使用\";\"连接符间隔的命令，会按照先后次序依次执行。",
+    "answer": "正确",
+    "explanation": "正确。; 是顺序连接符，按先后次序依次执行各条命令（前一条无论成功失败都会继续执行后面的命令）。",
+    "src": "2b-30"
+  },
+  {
+    "id": 138,
+    "type": "fill",
+    "exam": "exam2",
+    "stem": "磁盘阵列的英文简写（大写字母）是{0}",
+    "blanks": [
+      {
+        "accept": [
+          "RAID"
+        ]
+      }
+    ],
+    "explanation": "RAID。磁盘阵列（Redundant Array of Independent Disks）的英文简写是 RAID。",
+    "src": "2b-36"
+  },
+  {
+    "id": 139,
+    "type": "fill",
+    "exam": "exam2",
+    "stem": "在用vi编辑文件时，将文件内容存入test.txt文件中，应在命令模式下键入{0}。",
+    "blanks": [
+      {
+        "accept": [
+          "w test.txt",
+          ":w test.txt",
+          "：w test.txt",
+          "： w test.txt",
+          ": w test.txt"
+        ]
+      }
+    ],
+    "explanation": ":w test.txt（也可写作 w test.txt）。在命令模式下输入 :w test.txt 并回车，把当前编辑的内容写入 test.txt 文件。",
+    "src": "2b-37"
+  },
+  {
+    "id": 140,
+    "type": "fill",
+    "exam": "exam2",
+    "stem": "记录当前的目录路径的环境变量是(填大写字母){0}",
+    "blanks": [
+      {
+        "accept": [
+          "PWD"
+        ]
+      }
+    ],
+    "explanation": "PWD。PWD 环境变量记录当前工作目录的路径（大写）；小写 pwd 是显示当前目录的命令。",
+    "src": "2b-40"
+  },
+  {
+    "id": 141,
+    "type": "fill",
+    "exam": "exam2",
+    "stem": "取消在Shell中定义的变量使用{0}命令。",
+    "blanks": [
+      {
+        "accept": [
+          "unset"
+        ]
+      }
+    ],
+    "explanation": "unset。unset 变量名 可以取消（删除）Shell 中定义的变量，例如 unset testvar。",
+    "src": "2b-41"
+  },
+  {
+    "id": 142,
+    "type": "fill",
+    "exam": "exam2",
+    "stem": "awk定义的两个特殊模式是{0}和{1}。",
+    "blanks": [
+      {
+        "accept": [
+          "BEGIN"
+        ]
+      },
+      {
+        "accept": [
+          "END"
+        ]
+      }
+    ],
+    "explanation": "BEGIN；END。awk 的 BEGIN 模式在处理输入数据之前执行，END 模式在处理完所有输入数据之后执行。",
+    "src": "2b-42"
+  },
+  {
+    "id": 143,
+    "type": "fill",
+    "exam": "exam2",
+    "stem": "执行命令# NAME=Tom，NAME属于{0}变量。",
+    "blanks": [
+      {
+        "accept": [
+          "用户自定义",
+          "本地",
+          "用户自定义变量",
+          "本地变量",
+          "用户自定义（本地）",
+          "用户自定义(本地)"
+        ]
+      }
+    ],
+    "explanation": "用户自定义（本地）变量。NAME=Tom 定义的是当前 Shell 的本地变量（用户自定义变量），只有用 export 导出后才是环境变量。",
+    "src": "2b-43"
   }
 ];
