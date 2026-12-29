@@ -366,13 +366,25 @@
   // ---------- 渲染 ----------
   function render() {
     var main;
-    if (session.mode === 'wrongList') {
+    if (session.mode === 'manual') {
+      main = topbarHtml() + manualViewHtml();
+    } else if (session.mode === 'wrongList') {
       main = topbarHtml() + wrongListHtml();
     } else {
       main = topbarHtml() + (session.mode === 'practice' ? typeFilterHtml() : '') + questionViewHtml();
     }
     app.innerHTML = main + disclaimerHtml();
     scrollCurrentDotIntoView();
+  }
+
+  // 命令手册视图：单独界面，可切回练习
+  function manualViewHtml() {
+    var html = '<div class="manual-head">' +
+      '<button class="btn" data-action="go-practice">返回练习</button>' +
+      '<span class="manual-hint">Linux 命令复习手册 · 考生版</span>' +
+      '</div>';
+    html += '<div class="manual-body">' + (window.MANUAL_HTML || '<p>手册内容未加载。</p>') + '</div>';
+    return html;
   }
 
   // 题号导航自动滚到当前题号，只滚导航区域不滚页面
@@ -439,7 +451,8 @@
         '<div class="exam-tabs">' + examBtns + '</div>' +
         '<div class="mode-tabs">' +
           '<button class="tab mode-tab' + (session.mode === 'practice' ? ' active' : '') + '" data-action="go-practice">练习</button>' +
-          '<button class="tab mode-tab' + (session.mode !== 'practice' ? ' active' : '') + '" data-action="go-wrong">错题集 <span class="badge">' + ex.wrongIds.length + '</span></button>' +
+          '<button class="tab mode-tab' + (session.mode === 'wrong' || session.mode === 'wrongList' ? ' active' : '') + '" data-action="go-wrong">错题集 <span class="badge">' + ex.wrongIds.length + '</span></button>' +
+          '<button class="tab mode-tab' + (session.mode === 'manual' ? ' active' : '') + '" data-action="open-manual">命令手册</button>' +
         '</div>' +
       '</nav>' +
       '<div class="top-actions">' +
@@ -705,6 +718,9 @@
       render();
     } else if (action === 'go-practice') {
       session.mode = 'practice';
+      render();
+    } else if (action === 'open-manual') {
+      session.mode = 'manual';
       render();
     } else if (action === 'go-wrong') {
       // 点进错题集直接进入重做模式；没有错题时才显示空列表
