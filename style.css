@@ -404,3 +404,61 @@ button, input { -webkit-tap-highlight-color: rgba(37, 99, 235, .12); }
   .topbar { padding: 10px 12px; }
   .nav-wrap { max-height: 110px; }
 }
+
+/* ---------- 命令手册 ---------- */
+.manual-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+.manual-hint { color: var(--muted); font-size: 13px; }
+.manual-body {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 16px 18px;
+  font-size: 14.5px;
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+}
+.manual-body h1 { font-size: 20px; margin: 0 0 10px; line-height: 1.4; }
+.manual-body h2 {
+  font-size: 17px;
+  margin: 22px 0 8px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--border);
+}
+.manual-body h3 { font-size: 15px; margin: 16px 0 6px; }
+.manual-body p { margin: 6px 0; }
+.manual-body blockquote {
+  margin: 8px 0;
+  padding: 6px 12px;
+  border-left: 3px solid var(--primary);
+  background: var(--bg);
+  color: var(--muted);
+  border-radius: 4px;
+}
+.manual-body blockquote p { margin: 2px 0; }
+.manual-body code {
+  background: #eef2ff;
+  padding: 1px 5px;
+  border-radius: 4px;
+  font-size: 13px;
+  font-family: Consolas, "Courier New", monospace;
+}
+.manual-body ul, .manual-body ol { margin: 6px 0; padding-left: 22px; }
+.manual-body li { margin: 2px 0; }
+.manual-body hr { border: none; border-top: 1px dashed var(--border); margin: 16px 0; }
+.manual-body a { color: var(--primary); }
+.manual-body .table-wrap { overflow-x: auto; margin: 8px 0; }
+.manual-body table { border-collapse: collapse; width: 100%; font-size: 13.5px; }
+.manual-body th, .manual-body td {
+  border: 1px solid var(--border);
+  padding: 5px 8px;
+  text-align: left;
+  vertical-align: top;
+}
+.manual-body th { background: var(--bg); white-space: nowrap; }
