@@ -2,6 +2,7 @@
 // 原有题目来源：考试截图 1-32 题（id 1-32 = 作业1，id 33-77 = 作业2）
 // 新增题目来源：桌面截图 作业1（src=1）/ 作业2（src=2），src 字段记录原题号
 // 新增题目来源：桌面截图 作业2（第二批，src=2b-*，已去重并改正红叉错题）
+// 新增题目来源：桌面截图 作业1（第二批，src=1b-*，已去重并改正红叉错题）
 // type: single 单选 | multiple 多选 | judge 判断 | fill 填空 | short 简答
 // 题干中的 {0}、{1}… 表示需要填写的空
 
@@ -1258,7 +1259,11 @@ const QUESTIONS = [
           "文件所有者所在组的权限",
           "所属组的权限",
           "文件所属组的权限",
-          "文件所有者所在组权限"
+          "文件所有者所在组权限",
+          "文件所属组（组用户）的权限",
+          "文件所属组(组用户)的权限",
+          "组用户的权限",
+          "文件所属组用户的权限"
         ]
       }
     ],
@@ -1990,5 +1995,334 @@ const QUESTIONS = [
     ],
     "explanation": "用户自定义（本地）变量。NAME=Tom 定义的是当前 Shell 的本地变量（用户自定义变量），只有用 export 导出后才是环境变量。",
     "src": "2b-43"
+  },
+  {
+    "id": 144,
+    "type": "single",
+    "exam": "exam1",
+    "stem": "Linux操作系统的创始人和主要设计者是（ ）。",
+    "options": [
+      "Redhat Linux",
+      "Linus Torvalds",
+      "赫尔辛基大学",
+      "AT&T Bell实验室"
+    ],
+    "answer": "B",
+    "explanation": "正确答案 B。Linux 内核由芬兰赫尔辛基大学的 Linus Torvalds 于 1991 年创建并发布；Red Hat 是 Linux 发行版，AT&T Bell 实验室是 UNIX 的发源地。",
+    "src": "1b-2"
+  },
+  {
+    "id": 145,
+    "type": "single",
+    "exam": "exam1",
+    "stem": "Linux历经多年发展，到如今已发展出了许多版本，下面哪个版本的Linux系统是中国用户使用最多的版本？",
+    "options": [
+      "Fedora",
+      "Red Hat",
+      "CentOS",
+      "Ubuntu"
+    ],
+    "answer": "C",
+    "explanation": "正确答案 C。CentOS 基于 Red Hat Enterprise Linux 源码重新编译，免费且稳定，是国内服务器和教学环境中使用最多的 Linux 发行版之一。",
+    "src": "1b-3"
+  },
+  {
+    "id": 146,
+    "type": "single",
+    "exam": "exam1",
+    "stem": "下面哪条命令可把./dir1目录(包括它的所有子目录)内容复制到./dir2中（ ）。",
+    "options": [
+      "cp -d ./dir1/* ./dir2",
+      "cp -i ./dir1/* ./dir2",
+      "cp -r ./dir1/* ./dir2",
+      "cp -P ./dir1/* ./dir2"
+    ],
+    "answer": "C",
+    "explanation": "正确答案 C。cp -r（或 -R）递归复制目录及其子目录；-d 保留链接，-i 覆盖前询问，-P 保留链接不跟随。",
+    "src": "1b-5"
+  },
+  {
+    "id": 147,
+    "type": "single",
+    "exam": "exam1",
+    "stem": "为了达到使文件的所有者有读(r)和写(w)的许可，而其他用户只能进行只读访问，在设置文件的许可值时，应当设为（ ）。",
+    "options": [
+      "655",
+      "744",
+      "644",
+      "566"
+    ],
+    "answer": "C",
+    "explanation": "正确答案 C。所有者 rw- = 6，所属组 r-- = 4，其他用户 r-- = 4，即 644。",
+    "src": "1b-6"
+  },
+  {
+    "id": 148,
+    "type": "single",
+    "exam": "exam1",
+    "stem": "某文件的组外成员的权限为只读；所有者有全部权限；组内的权限为读与写，则该文件的权限为（ ）。",
+    "options": [
+      "476",
+      "467",
+      "764",
+      "674"
+    ],
+    "answer": "C",
+    "explanation": "正确答案 C。所有者全部权限 rwx = 7，所属组读与写 rw- = 6，组外只读 r-- = 4，即 764。",
+    "src": "1b-8"
+  },
+  {
+    "id": 149,
+    "type": "single",
+    "exam": "exam1",
+    "stem": "字符设备文件类型的标志是（ ）。",
+    "options": [
+      "p",
+      "c",
+      "l",
+      "s"
+    ],
+    "answer": "B",
+    "explanation": "正确答案 B。ls -l 第一列：c 表示字符设备文件，b 块设备，l 符号链接，p 命名管道，s 套接字，- 普通文件，d 目录。",
+    "src": "1b-9"
+  },
+  {
+    "id": 150,
+    "type": "single",
+    "exam": "exam1",
+    "stem": "存放用户帐号的文件是（ ）。",
+    "options": [
+      "gshadow",
+      "group",
+      "shadow",
+      "passwd"
+    ],
+    "answer": "D",
+    "explanation": "正确答案 D。/etc/passwd 存放用户账号信息（用户名、UID、GID、主目录、登录 Shell）；/etc/shadow 存放加密口令；/etc/group 存放组信息；/etc/gshadow 存放组口令。",
+    "src": "1b-10"
+  },
+  {
+    "id": 151,
+    "type": "single",
+    "exam": "exam1",
+    "stem": "改变文件所有者的命令为（ ）。",
+    "options": [
+      "touch",
+      "chmod",
+      "cat",
+      "chown"
+    ],
+    "answer": "D",
+    "explanation": "正确答案 D。chown 修改文件所有者（也可用 chown 用户:组 同时改组）；chmod 改权限，touch 更新时间戳，cat 查看文件内容。",
+    "src": "1b-14"
+  },
+  {
+    "id": 152,
+    "type": "judge",
+    "exam": "exam1",
+    "stem": "Linux操作系统是一个单用户、多线程、多CPU，采用分时复用机制的操作系统。",
+    "answer": "错误",
+    "explanation": "错误。Linux 是多用户、多任务、支持多线程和多 CPU 的操作系统，不是单用户系统。",
+    "src": "1b-17"
+  },
+  {
+    "id": 153,
+    "type": "judge",
+    "exam": "exam1",
+    "stem": "日常生活中，人们使用的智能手机、车载电脑、智能电视、机顶盒等都会使用Linux操作系统。",
+    "answer": "正确",
+    "explanation": "正确。Android 基于 Linux 内核，车载电脑、智能电视、机顶盒等嵌入式设备也大量使用 Linux。",
+    "src": "1b-19"
+  },
+  {
+    "id": 154,
+    "type": "fill",
+    "exam": "exam1",
+    "stem": "Linux操作系统因其强大的功能和良好的稳定性，逐渐被应用到了人类社会的诸多领域，目前，Linux的应用领域主要包括：{0}领域、{1}领域和{2}领域。",
+    "blanks": [
+      {
+        "accept": [
+          "服务器",
+          "服务器领域"
+        ]
+      },
+      {
+        "accept": [
+          "嵌入式",
+          "嵌入式领域",
+          "桌面",
+          "桌面领域",
+          "个人桌面",
+          "个人桌面领域"
+        ]
+      },
+      {
+        "accept": [
+          "桌面",
+          "桌面领域",
+          "嵌入式",
+          "嵌入式领域",
+          "个人桌面",
+          "个人桌面领域"
+        ]
+      }
+    ],
+    "explanation": "服务器、嵌入式、桌面。Linux 应用领域主要包括服务器领域、嵌入式领域和桌面（个人桌面）领域。",
+    "src": "1b-21"
+  },
+  {
+    "id": 155,
+    "type": "fill",
+    "exam": "exam1",
+    "stem": "Linux操作系统的核心程序由芬兰赫尔辛基大学的一名学生{0}编写的(只填写姓名第一个单词)。",
+    "blanks": [
+      {
+        "accept": [
+          "Linus",
+          "linus"
+        ]
+      }
+    ],
+    "explanation": "Linus。Linux 内核由 Linus Torvalds 于 1991 年编写，题中只要求填姓名第一个单词 Linus。",
+    "src": "1b-22"
+  },
+  {
+    "id": 156,
+    "type": "fill",
+    "exam": "exam1",
+    "stem": "文件压缩的命令主要有{0}和gzip；对文件备份的命令主要有{1}。",
+    "blanks": [
+      {
+        "accept": [
+          "bzip2",
+          "zip",
+          "bzip"
+        ]
+      },
+      {
+        "accept": [
+          "tar"
+        ]
+      }
+    ],
+    "explanation": "bzip2、tar。Linux 常用压缩命令有 bzip2 和 gzip（zip 也可）；文件备份/归档常用 tar。",
+    "src": "1b-24"
+  },
+  {
+    "id": 157,
+    "type": "fill",
+    "exam": "exam1",
+    "stem": "{0}文件，其中存放关于账户相关的信息，{1}文件，其中存放用户组相关的信息资料(目录也要写上)。",
+    "blanks": [
+      {
+        "accept": [
+          "/etc/passwd",
+          "etc/passwd"
+        ]
+      },
+      {
+        "accept": [
+          "/etc/group",
+          "etc/group"
+        ]
+      }
+    ],
+    "explanation": "/etc/passwd、/etc/group。用户账号信息存放在 /etc/passwd；用户组信息存放在 /etc/group。",
+    "src": "1b-25"
+  },
+  {
+    "id": 158,
+    "type": "fill",
+    "exam": "exam1",
+    "stem": "{0}命令可打印当前路径下所有文件的文件名。",
+    "blanks": [
+      {
+        "accept": [
+          "echo *",
+          "echo*"
+        ]
+      }
+    ],
+    "explanation": "echo *。Shell 会把通配符 * 展开为当前目录下所有文件名，再由 echo 输出；ls 也能列出文件名，但题目此处考的是通配符展开。",
+    "src": "1b-26"
+  },
+  {
+    "id": 159,
+    "type": "fill",
+    "exam": "exam1",
+    "stem": "在使用su命令切换用户时，由普通用户切换到目标用户，需要输入{0}用户的密码，由root用户切换到其它用户时，可以不输入密码。",
+    "blanks": [
+      {
+        "accept": [
+          "目标",
+          "目标用户"
+        ]
+      }
+    ],
+    "explanation": "目标。su 从普通用户切换到目标用户时需要输入目标用户的密码；root 切换到其他用户不需要密码。",
+    "src": "1b-29"
+  },
+  {
+    "id": 160,
+    "type": "short",
+    "exam": "exam1",
+    "stem": "查看/root/file文件的最后10行使用{0}命令。\n显示当前工作目录的绝对路径使用{1}命令。\n不论当前处于哪个子目录中，使用{2}命令可以直接回到用户的家目录。\n递归显示当前目录中文件和子目录使用{3}命令。\n分页显示文件内容并可以前后翻页使用{4}命令。",
+    "blanks": [
+      {
+        "accept": [
+          "tail -10 /root/file",
+          "tail -n 10 /root/file",
+          "tail /root/file",
+          "tail -10/root/file"
+        ]
+      },
+      {
+        "accept": [
+          "pwd"
+        ]
+      },
+      {
+        "accept": [
+          "cd",
+          "cd ~",
+          "cd~"
+        ]
+      },
+      {
+        "accept": [
+          "ls -R",
+          "ls -r",
+          "ls -R .",
+          "find"
+        ]
+      },
+      {
+        "accept": [
+          "less"
+        ]
+      }
+    ],
+    "explanation": "① tail -10 /root/file ② pwd ③ cd ④ ls -R ⑤ less。tail 查看文件末尾；pwd 显示当前目录绝对路径；cd 不带参数回到用户主目录；ls -R 递归列出目录；less 可分页前后翻看文件内容。",
+    "src": "1b-31"
+  },
+  {
+    "id": 161,
+    "type": "short",
+    "exam": "exam1",
+    "stem": "新建用户usr1，指定其用户ID为666，工作目录为/home/usr1，所属组为group1，登陆shell为/bin/bash。应输入命令{0} -g group1 {1}。",
+    "blanks": [
+      {
+        "accept": [
+          "useradd -u 666 -d /home/usr1 -s /bin/bash"
+        ]
+      },
+      {
+        "accept": [
+          "usr1"
+        ]
+      }
+    ],
+    "explanation": "useradd -u 666 -d /home/usr1 -s /bin/bash -g group1 usr1。useradd 新建用户；-u 指定 UID，-d 指定主目录，-s 指定登录 Shell，-g 指定所属组，最后是用户名。",
+    "src": "1b-32"
   }
 ];
