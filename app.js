@@ -6,11 +6,11 @@
   var STORAGE_KEY = 'linux-exam-review-v1';
   var app = document.getElementById('app');
 
-  // 两场考试：第一次考试 = 题号 1-32，第二次考试 = 题号 33-77
+  // 两场作业：每题带 exam 字段（exam1 / exam2），不再依赖连续 id 区间
   var EXAMS = [
-    { key: 'exam1', name: '作业1 Linux系统概述和基本命令', from: 1, to: 32 },
-    { key: 'exam2', name: '作业2 存储进程服务和shell编程', from: 33, to: 77 },
-    { key: 'all', name: '全题库（两套作业合并）', from: 1, to: 77 }
+    { key: 'exam1', name: '作业1 Linux系统概述和基本命令' },
+    { key: 'exam2', name: '作业2 存储进程服务和shell编程' },
+    { key: 'all', name: '全题库（两套作业合并）' }
   ];
 
   // 题型筛选：全部 / 单选 / 多选 / 判断 / 填空 / 简答
@@ -138,10 +138,11 @@
     return EXAMS[0];
   }
 
-  // 当前考试的题目列表
+  // 当前作业的题目列表（按 q.exam 字段筛选；全题库返回全部）
   function examQuestions() {
     var info = examInfo();
-    return QUESTIONS.filter(function (q) { return q.id >= info.from && q.id <= info.to; });
+    if (info.key === 'all') return QUESTIONS.slice();
+    return QUESTIONS.filter(function (q) { return q.exam === info.key; });
   }
 
   // 按题型筛选后的练习列表（全部时等于当前考试全部题）
@@ -268,16 +269,15 @@
   }
 
   // 题号显示：全题库按分类后的顺序从 1 连续编号；
-  // 作业1/作业2 按所属考试从 1 开始编号（第二次作业显示 1-45）
+  // 作业1/作业2 按该作业题目列表中的顺序从 1 开始编号
   function displayNumber(q, pos) {
     if (state.currentExam === 'all') {
       if (typeof pos === 'number') return pos + 1;
       return q.id;
     }
-    for (var i = 0; i < EXAMS.length; i++) {
-      if (q.id >= EXAMS[i].from && q.id <= EXAMS[i].to) {
-        return q.id - EXAMS[i].from + 1;
-      }
+    var list = examQuestions();
+    for (var i = 0; i < list.length; i++) {
+      if (list[i].id === q.id) return i + 1;
     }
     return q.id;
   }
