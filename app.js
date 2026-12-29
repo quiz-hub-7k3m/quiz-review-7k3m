@@ -33,6 +33,43 @@
     multipleSelected: {}     // 多选题临时选中：qid -> [字母]
   };
 
+  // 单选/判断题答对后自动进入下一题的定时器
+  var autoNextTimer = null;
+
+  function clearAutoNext() {
+    if (autoNextTimer) {
+      clearTimeout(autoNextTimer);
+      autoNextTimer = null;
+    }
+  }
+
+  // 答对后延迟 500ms 自动跳下一题；若期间切换了题目则放弃
+  function scheduleAutoNext(qid) {
+    clearAutoNext();
+    autoNextTimer = setTimeout(function () {
+      autoNextTimer = null;
+      if (session.mode === 'wrong') {
+        if (session.wrongIndex < session.wrongList.length - 1) {
+          session.wrongIndex++;
+          render();
+        } else {
+          session.mode = 'wrongList';
+          render();
+        }
+        return;
+      }
+      if (session.mode !== 'practice') return;
+      var list = practiceQuestions();
+      var idx = curExam().practiceIndex;
+      var cur = list[idx];
+      if (!cur || cur.id !== qid) return;
+      if (idx >= list.length - 1) return;
+      curExam().practiceIndex = idx + 1;
+      saveState();
+      render();
+    }, 500);
+  }
+
   function emptyExam() {
     return { records: {}, wrongIds: [], practiceIndex: 0, shuffleOrder: null, optionOrders: {} };
   }
@@ -335,6 +372,23 @@
       main = topbarHtml() + (session.mode === 'practice' ? typeFilterHtml() : '') + questionViewHtml();
     }
     app.innerHTML = main + disclaimerHtml();
+    scrollCurrentDotIntoView();
+  }
+
+  // 题号导航自动滚到当前题号，只滚导航区域不滚页面
+  function scrollCurrentDotIntoView() {
+    var wrap = app.querySelector('.nav-wrap');
+    if (!wrap) return;
+    var dot = wrap.querySelector('.q-dot.current');
+    if (!dot) return;
+    var wr = wrap.getBoundingClientRect();
+    var dr = dot.getBoundingClientRect();
+    var pad = 8;
+    if (dr.top < wr.top + pad) {
+      wrap.scrollTop -= (wr.top + pad - dr.top);
+    } else if (dr.bottom > wr.bottom - pad) {
+      wrap.scrollTop += (dr.bottom - wr.bottom + pad);
+    }
   }
 
   // 免责声明：所有视图底部显示
@@ -621,6 +675,7 @@
   app.addEventListener('click', function (e) {
     var el = e.target && e.target.closest ? e.target.closest('[data-action]') : null;
     if (!el || el.disabled) return;
+    clearAutoNext();
     var action = el.getAttribute('data-action');
     var qid, q, value, ex;
 
@@ -690,9 +745,11 @@
       if (!q || !canAnswer(qid)) return;
 
       if (q.type === 'single' || q.type === 'judge') {
-        recordResult(q, judge(q, value), value);
+        var ok = judge(q, value);
+        recordResult(q, ok, value);
         if (session.mode === 'wrong') session.wrongAnswered[qid] = true;
         render();
+        if (ok) scheduleAutoNext(qid);
       } else if (q.type === 'multiple') {
         if (!session.multipleSelected[qid]) session.multipleSelected[qid] = [];
         var sel = session.multipleSelected[qid];
